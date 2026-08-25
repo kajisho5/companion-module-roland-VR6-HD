@@ -8,8 +8,10 @@
 [Bitfocus Companion](https://bitfocus.io/companion) にローカル/カスタムモジュールとして
 インストールできる形でパッケージしたものです。本家プロジェクトである
 [cloudnativedaysjp/companion-module-roland-vr6hd](https://github.com/cloudnativedaysjp/companion-module-roland-vr6hd)
-をベースにビルドされており、さらにカメラのPress/Releaseアクションをこのリポジトリ側で
-独自に追加しています（詳細は下記の
+（作者: [Joseph Adams](https://github.com/josephdadams) 氏、
+[草間一人 (Kazuto Kusama)](https://github.com/jacopen) 氏）をベースにビルドされており、
+さらにカメラのPress/Releaseアクションをこのリポジトリ側で独自に追加しています
+（詳細は下記の
 [Press/Release カメラアクション](#pressrelease-カメラアクション) を参照）。
 
 ## このモジュールが対応している機能
@@ -156,6 +158,11 @@ PnP & Key Source/Type、DSK Source/Fill/Type）は、単一の「スイッチ」
 
 ## クレジット・ライセンス
 
-MITライセンス。オリジナルの作者は Joseph Adams、Kazuto Kusama で、
+MITライセンス。オリジナルの作者は
+[Joseph Adams](https://github.com/josephdadams) 氏、
+[草間一人 (Kazuto Kusama)](https://github.com/jacopen) 氏で、
 [cloudnativedaysjp/companion-module-roland-vr6hd](https://github.com/cloudnativedaysjp/companion-module-roland-vr6hd)
-プロジェクトの一部として公開されています。詳細は [LICENSE](LICENSE) を参照してください。
+プロジェクトの一部として公開されています。オリジナルモジュールの功績はすべてお二人に
+帰属します。このリポジトリはお二人のビルドをパッケージし、上記のPress/Release・
+Panel Switchアクションを追加しているだけです。詳細は [LICENSE](LICENSE) を
+参照してください。

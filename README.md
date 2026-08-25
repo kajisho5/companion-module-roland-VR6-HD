@@ -8,7 +8,9 @@ This repository packages the pre-built module (originally v1.0.1) so it can be
 installed as a local/custom module in
 [Bitfocus Companion](https://bitfocus.io/companion). It is built from, and
 redistributes, the upstream project
-[cloudnativedaysjp/companion-module-roland-vr6hd](https://github.com/cloudnativedaysjp/companion-module-roland-vr6hd),
+[cloudnativedaysjp/companion-module-roland-vr6hd](https://github.com/cloudnativedaysjp/companion-module-roland-vr6hd)
+by [Joseph Adams](https://github.com/josephdadams) and
+[Kazuto Kusama](https://github.com/jacopen),
 with additional camera press/release actions patched in locally (see
 [Press/Release camera actions](#pressrelease-camera-actions) below).
 
@@ -155,6 +157,10 @@ at runtime), not a build toolchain:
 
 ## Credits & License
 
-MIT License. Originally authored by Joseph Adams and Kazuto Kusama as part of
+MIT License. Originally authored by
+[Joseph Adams](https://github.com/josephdadams) and
+[Kazuto Kusama](https://github.com/jacopen) as part of
 [cloudnativedaysjp/companion-module-roland-vr6hd](https://github.com/cloudnativedaysjp/companion-module-roland-vr6hd).
-See [LICENSE](LICENSE) for details.
+All credit for the original module goes to them — this repository only
+packages their build and adds the Press/Release and Panel Switch actions
+documented above. See [LICENSE](LICENSE) for details.
