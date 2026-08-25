@@ -33,6 +33,10 @@
 * Load / Save / Initialize Memory Trigger（メモリのロード/セーブ/初期化）
 * Camera Control - Pan / Tilt / Pan-Tilt Speed / Zoom / Focus / Auto Focus / Exposure
 * Camera Control - Press (Don't Release) / Release / Press and Release
+* Panel Switch - Press and Release（1つのアクションで325個のスイッチをカバー。詳細は下記の
+  [Panel Switch アクション](#panel-switch-アクション) を参照）
+* Panel Switch (0BH, Experimental/Unverified) - Press (Don't Release) / Release /
+  Press and Release
 
 ### 接続設定
 
@@ -82,6 +86,47 @@ Companionのボタン側でPress用アクションとRelease用アクション�
 
 3つのアクションはすべて共通の「Control」ドロップダウンを持ち、Pan Left/Right、
 Tilt Up/Down、Zoom Wide/Tele（Slow/Fast）、Focus Near/Farをカバーしています。
+
+## Panel Switch アクション
+
+RolandのV-120HD/V-160HDモジュールには、「Press and Release Panel Switch」という、
+パネル上のあらゆる物理ボタン（PGM/A SW、AUX SW、CUT SW、トランジション/モードボタンなど）
+を1つのドロップダウンで網羅するアクションがあります。これはV-120HD/V-160HDのプロトコルが、
+どの物理ボタンでも「押下」を直接シミュレートできる仕組みを持っているためです。
+
+一方VR-6HDの公式プロトコル（Rolandの
+[VR-6HD Remote Control Guide](https://static.roland.com/assets/media/pdf/VR-6HD_Control_eng02_W.pdf)
+より）には、そのような汎用の「パネルボタン」コマンド体系はありません。各機能（PGM/PVW/Aux
+ソース選択、Transition/Mix/Wipeタイプ、Wipe Direction、Macro、Memoryのロード/セーブ/初期化）
+はそれぞれ個別アドレスの「値を1つセットする」直接コマンドであり、Companion側もボタンを1回
+押せばそのアクションが1回実行される仕組みなので、追加の仕掛けは元々不要でした。
+
+**Panel Switch - Press and Release** は、これらの単発・単一パラメータのコマンドをすべて
+1つのアクション、1つの「Switch」ドロップダウンにまとめたものです（325項目:
+`PGM: ...`、`PVW: ...`、`AUX: ...`、`Transition: ...`、`Mix Type: ...`、
+`Wipe Type: ...`、`Wipe Direction: ...`、`Macro 1`〜`Macro 100`、
+`Memory 1`〜`Memory 32: Load/Save/Initialize`）。V-120HD/V-160HDのように1箇所から選んで
+割り当てる操作感を再現しています。中身はモジュールに既存の専用アクション（例:
+`Select PGM Source`）と全く同じコマンドを再利用しているだけで、新規の未検証コマンドは
+一切含まれていません。2つのパラメータを持つマトリクス系アクション（Assign Input/Output、
+PnP & Key Source/Type、DSK Source/Fill/Type）は、単一の「スイッチ」として表現できないため
+含まれていません。
+
+### ⚠️ 実験的・未検証な0BHスイッチについて
+
+ベンダリングした`main.js`には、V-120HD/V-160HDのパネルボタン一覧とほぼ一致する
+（PGM/A、PST/B、AUX、CUT、AUTO、MODE、SPLIT、PinP位置、DSK、MENU、SEQUENCERなど）
+未使用の`CHOICES_SWITCHES`というリスト（アドレス`0B0000`〜`0B0052`）が残っていました。
+しかしこれはどのアクションからも参照されておらず、**Roland公式のVR-6HDアドレスマップには
+そもそも`0BH`というエリア自体が存在しません**（公式に文書化されているのは
+`00H`/`01H`/`02H`/`0AH`/`0CH`/`10H`〜`4FH`/`60H`のみ）。開発時にV-60HD/V-120HD/V-160HD系の
+姉妹モジュールからコピーされ、そのまま放置されたデータである可能性が高いです。
+
+**`Panel Switch (0BH, Experimental/Unverified)`** は、それでもこのデータを使えるように
+公開したアクションです（Press / Release / Press and Release。値は`01`=press、`00`=release
+という推測に基づく規約を使用）。実機で動く可能性はありますが、**公式ドキュメントで
+裏付けが取れていません**。実際のVR-6HD実機でよく確認してから使ってください。一部または
+全部が何も起こさない可能性があります。
 
 ## リポジトリの内容
 

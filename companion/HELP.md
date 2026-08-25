@@ -37,6 +37,10 @@ This module will allow you to control a Roland VR-6HD.
 * Camera Control - Press (Don't Release)
 * Camera Control - Release
 * Camera Control - Press and Release
+* Panel Switch - Press and Release (PGM/PVW/Aux source select, Transition/Mix/Wipe type,
+  Wipe Direction, Macro 1-100, Memory Load/Save/Initialize — 325 switches in one action)
+* Panel Switch (0BH, Experimental/Unverified) - Press (Don't Release) / Release / Press and
+  Release — uses addresses not found in Roland's official documentation, use at your own risk
 
 ## Feedbacks
 

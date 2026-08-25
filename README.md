@@ -33,6 +33,10 @@ with additional camera press/release actions patched in locally (see
 * Load / Save / Initialize Memory Trigger
 * Camera Control - Pan / Tilt / Pan-Tilt Speed / Zoom / Focus / Auto Focus / Exposure
 * Camera Control - Press (Don't Release) / Release / Press and Release
+* Panel Switch - Press and Release (325 switches in one action — see
+  [Panel Switch action](#panel-switch-action) below)
+* Panel Switch (0BH, Experimental/Unverified) - Press (Don't Release) / Release /
+  Press and Release
 
 ### Configuration
 
@@ -80,6 +84,50 @@ Pan/Tilt/Zoom/Focus):
 
 All three share a "Control" dropdown covering Pan Left/Right, Tilt Up/Down,
 Zoom Wide/Tele (Slow/Fast), and Focus Near/Far.
+
+## Panel Switch action
+
+Roland's V-120HD/V-160HD modules expose a "Press and Release Panel Switch"
+action with one dropdown covering every physical panel button (PGM/A SW,
+AUX SW, CUT SW, transition/mode buttons, etc.), because those switchers'
+protocol lets you simulate a press of any physical button directly.
+
+VR-6HD's official protocol (per Roland's
+[VR-6HD Remote Control Guide](https://static.roland.com/assets/media/pdf/VR-6HD_Control_eng02_W.pdf))
+has no equivalent generic "panel button" command area — each function
+(PGM/PVW/Aux source select, Transition/Mix/Wipe type, Wipe Direction,
+Macro, Memory Load/Save/Initialize) is its own directly-addressed "set
+value" command, and Companion already runs any action once on a single
+button press with no extra step needed.
+
+**Panel Switch - Press and Release** consolidates all of those single-shot,
+single-parameter commands into one action with a single "Switch" dropdown
+(325 entries: `PGM: ...`, `PVW: ...`, `AUX: ...`, `Transition: ...`,
+`Mix Type: ...`, `Wipe Type: ...`, `Wipe Direction: ...`, `Macro 1`–`Macro 100`,
+`Memory 1`–`Memory 32: Load/Save/Initialize`), for a V-120HD/V-160HD-style
+single browsing/picking experience. It reuses the exact same commands as the
+module's existing dedicated actions (e.g. `Select PGM Source`) — nothing new
+or unverified. Two-parameter matrix actions (Assign Input/Output, PnP & Key
+source/type, DSK source/fill/type) are **not** included, since they need two
+independent choices and don't map to a single fixed "switch".
+
+### ⚠️ Experimental / unverified 0BH switches
+
+The vendored `main.js` also contained an unused `CHOICES_SWITCHES` list
+(addresses `0B0000`–`0B0052`) matching V-120HD/V-160HD's full physical panel
+button list (PGM/A, PST/B, AUX, CUT, AUTO, MODE, SPLIT, PinP position, DSK,
+MENU, SEQUENCER, etc.) almost item-for-item — but it was never wired into any
+action, and **Roland's official VR-6HD address map has no `0BH` area at
+all** (only `00H`/`01H`/`02H`/`0AH`/`0CH`/`10H`–`4FH`/`60H` are documented).
+This strongly suggests it was copy-pasted from a V-60HD/V-120HD/V-160HD
+sibling module during development and abandoned.
+
+**`Panel Switch (0BH, Experimental/Unverified)`** exposes this data anyway
+(Press / Release / Press and Release, using a guessed `01`=press,
+`00`=release convention), in case it turns out to work on real hardware —
+but it is **not confirmed against any official documentation**. Test
+carefully against a real VR-6HD before relying on it, and expect some or
+all of it to simply do nothing.
 
 ## Repository contents
 
