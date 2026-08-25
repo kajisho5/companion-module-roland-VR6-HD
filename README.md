@@ -1,5 +1,7 @@
 # companion-module-roland-VR6-HD
 
+[English](README.md) | [日本語](README.ja.md)
+
 Bitfocus Companion module for the **Roland VR-6HD** video switcher.
 
 This repository packages the pre-built module (originally v1.0.1) so it can be
