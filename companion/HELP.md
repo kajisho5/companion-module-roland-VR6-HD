@@ -34,6 +34,9 @@ This module will allow you to control a Roland VR-6HD.
 * Camera Control - Focus
 * Camera Control - Auto Focus
 * Camera Control - Exposure
+* Camera Control - Press (Don't Release)
+* Camera Control - Release
+* Camera Control - Press and Release
 
 ## Feedbacks
 

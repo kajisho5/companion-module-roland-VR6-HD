@@ -2,10 +2,13 @@
 
 Bitfocus Companion module for the **Roland VR-6HD** video switcher.
 
-This repository packages the pre-built module (v1.0.1) so it can be installed
-as a local/custom module in [Bitfocus Companion](https://bitfocus.io/companion).
-It is built from, and redistributes, the upstream project
-[cloudnativedaysjp/companion-module-roland-vr6hd](https://github.com/cloudnativedaysjp/companion-module-roland-vr6hd).
+This repository packages the pre-built module (originally v1.0.1) so it can be
+installed as a local/custom module in
+[Bitfocus Companion](https://bitfocus.io/companion). It is built from, and
+redistributes, the upstream project
+[cloudnativedaysjp/companion-module-roland-vr6hd](https://github.com/cloudnativedaysjp/companion-module-roland-vr6hd),
+with additional camera press/release actions patched in locally (see
+[Press/Release camera actions](#pressrelease-camera-actions) below).
 
 ## What this module supports
 
@@ -27,6 +30,7 @@ It is built from, and redistributes, the upstream project
 * Select PVW Source
 * Load / Save / Initialize Memory Trigger
 * Camera Control - Pan / Tilt / Pan-Tilt Speed / Zoom / Focus / Auto Focus / Exposure
+* Camera Control - Press (Don't Release) / Release / Press and Release
 
 ### Configuration
 
@@ -49,6 +53,31 @@ through the Companion module store. This is called a "local/dev module".
    Connections tab, if your Companion version supports it).
 5. Add a new connection, search for "Roland VR-6HD", and configure the
    device's IP address.
+
+## Press/release camera actions
+
+The stock module only exposes Pan/Tilt/Zoom/Focus as single "set value"
+actions (e.g. Direction: Left/Stop/Right), so getting a V-160HD/V-120HD-style
+"hold to move, release to stop" button requires two separate actions on a
+Companion button (one in the Press list, one in the Release list).
+
+This build adds three convenience actions that mirror the V-120HD/V-160HD
+"Panel Switch" naming, built on the same underlying VR-6HD protocol commands
+(confirmed against Roland's official
+[VR-6HD Remote Control Guide](https://static.roland.com/assets/media/pdf/VR-6HD_Control_eng02_W.pdf),
+address `02H xxH 22H–26H`, which already has an explicit `STOP` value for
+Pan/Tilt/Zoom/Focus):
+
+* **Camera Control - Press (Don't Release)** — starts continuous movement
+  (e.g. Pan Left). Assign to a button's **Press** actions.
+* **Camera Control - Release** — sends the Stop value for the selected axis.
+  Assign to the same button's **Release** actions.
+* **Camera Control - Press and Release** — sends the move command, waits a
+  configurable Hold Time (ms), then sends Stop — useful for a single "bump"
+  tap instead of a press/hold button.
+
+All three share a "Control" dropdown covering Pan Left/Right, Tilt Up/Down,
+Zoom Wide/Tele (Slow/Fast), and Focus Near/Far.
 
 ## Repository contents
 
