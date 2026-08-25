@@ -43,6 +43,17 @@
 * 接続設定でVR-6HDのIPアドレスを入力してください。
 * デバイスはTCPポート `8023` で制御されます。
 
+## ダウンロード
+
+gitやGitHubの知識は不要です。すぐ使える形のパッケージをそのままダウンロード
+できます:
+
+**➡️ [roland-vr6hd-companion-v1.2.0.tgz をダウンロード](https://raw.githubusercontent.com/kajisho5/companion-module-roland-VR6-HD/HEAD/dist/roland-vr6hd-companion-v1.2.0.tgz)**
+
+上のリンクをクリックすると`.tgz`ファイルがそのままダウンロードされます
+（リポジトリの中を見て回る必要はありません）。ダウンロード後の使い方は下記の
+[Companionへのインストール方法](#companionへのインストール方法) を見てください。
+
 ## Companionへのインストール方法
 
 Companion（v3以降）は、Companionのモジュールストアを経由せずに、ローカルフォルダから
@@ -53,9 +64,12 @@ Companion（v3以降）は、Companionのモジュールストアを経由せず
    * **Windows:** `%AppData%\companion\module-local-dev\`
    * **macOS:** `~/Library/Application Support/companion/module-local-dev/`
    * **Linux:** `~/.local/share/companion/module-local-dev/`
-2. そこにサブフォルダを作成します（例: `roland-vr6hd`）。
-3. このリポジトリの中身（`main.js`, `main.js.LICENSE.txt`, `package.json`,
-   `companion/` フォルダ）をそのサブフォルダにコピーします。
+2. 上の[ダウンロード](#ダウンロード)から`.tgz`をダウンロードし、展開します
+   （Windows/macOSならダブルクリック、Linuxなら`tar xzf
+   roland-vr6hd-companion-v1.2.0.tgz`）。展開すると`roland-vr6hd`という
+   フォルダができます。
+3. その`roland-vr6hd`フォルダを、手順1のmodule-local-devディレクトリの中に
+   移動します。
 4. Companionを再起動します（お使いのCompanionのバージョンが対応していれば、
    Connectionsタブの「Rescan for developer modules」でも構いません）。
 5. 新しい接続を追加し、「Roland VR-6HD」を検索して選択、デバイスのIPアドレスを

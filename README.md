@@ -43,6 +43,16 @@ with additional camera press/release actions patched in locally (see
 * Enter the IP address of the VR-6HD in the module's connection settings.
 * The device is controlled over TCP port `8023`.
 
+## Download
+
+No git or GitHub knowledge needed — just download the ready-to-use package:
+
+**➡️ [Download roland-vr6hd-companion-v1.2.0.tgz](https://raw.githubusercontent.com/kajisho5/companion-module-roland-VR6-HD/HEAD/dist/roland-vr6hd-companion-v1.2.0.tgz)**
+
+Clicking that link downloads the `.tgz` file directly (no repository
+browsing required). See [Installing in Companion](#installing-in-companion)
+below for what to do with it.
+
 ## Installing in Companion
 
 Companion (v3+) can load modules straight from a local folder without going
@@ -52,9 +62,12 @@ through the Companion module store. This is called a "local/dev module".
    * **Windows:** `%AppData%\companion\module-local-dev\`
    * **macOS:** `~/Library/Application Support/companion/module-local-dev/`
    * **Linux:** `~/.local/share/companion/module-local-dev/`
-2. Create a subfolder there, e.g. `roland-vr6hd`.
-3. Copy the contents of this repository (`main.js`, `main.js.LICENSE.txt`,
-   `package.json`, and the `companion/` folder) into that subfolder.
+2. Download the `.tgz` from the [Download](#download) section above and
+   extract it (double-click on Windows/macOS, or `tar xzf
+   roland-vr6hd-companion-v1.2.0.tgz` on Linux). It extracts to a
+   `roland-vr6hd` folder.
+3. Move that `roland-vr6hd` folder into the module-local-dev directory
+   from step 1.
 4. Restart Companion (or use "Rescan for developer modules" in the
    Connections tab, if your Companion version supports it).
 5. Add a new connection, search for "Roland VR-6HD", and configure the
